@@ -23,19 +23,34 @@ export function PuzzleBuilder() {
       <p>Selected shape: {shape}</p>
 
       <h3>Choose a color:</h3>
-      <button onClick = {() => setColor("Pink")}>
+      <button
+        className={color === "Pink" ? "selected" : ""} 
+        onClick={() => setColor("Pink")}
+      >
         Pink
       </button>
-      <button onClick = {() => setColor("Purple")}>
+      <button
+        className={color === "Purple" ? "selected" : ""} 
+        onClick={() => setColor("Purple")}
+      >
         Purple
       </button>
-      <button onClick = {() => setColor("Blue")}>
+      <button 
+        className={color === "Blue" ? "selected" : ""}
+        onClick={() => setColor("Blue")}
+      >
         Blue
       </button>
-      <button onClick = {() => setColor("Orange")}>
+      <button
+        className={color === "Orange" ? "selected" : ""} 
+        onClick={() => setColor("Orange")}
+      >
         Orange
       </button>
-      <button onClick = {() => setColor("Green")}>
+      <button
+        className={color === "Green" ? "selected" : ""} 
+        onClick={() => setColor("Green")}
+      >
         Green
       </button>
 

@@ -8,10 +8,15 @@ export function PuzzleBuilder() {
   return(
     <>
       <h3>Choose a shape:</h3>
-      <button onClick = {() => setShape("Shape 1")}>
+      <button 
+        className={shape === "Shape 1" ? "selected" : ""}
+        onClick={() => setShape("Shape 1")}
+      >
         Shape 1
       </button>
-      <button onClick = {() => setShape("Shape 2")}>
+      <button 
+        className={shape === "Shape 2" ? "selected" : ""}
+        onClick={() => setShape("Shape 2")}>
         Shape 2
       </button>
 

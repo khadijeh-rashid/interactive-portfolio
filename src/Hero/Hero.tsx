@@ -1,12 +1,23 @@
+import { useState } from "react";
+import { PuzzleBuilder } from "./PuzzleBuilder"
+
 export function Hero() {
+  const [step, setStep] = useState("intro");
+
   return(
     <section>
-      <h1>Hi, it's Khadijeh </h1>
-      <h2>Software Engineer & Designer</h2>
+      {step === "intro" && (
+        <>
+          <h1>Hi, it's Khadijeh </h1>
+          <h2>Software Engineer & Designer</h2>
 
-      <button>Build your puzzle</button>
+          <button onClick={() => setStep("builder")}>
+            Build your puzzle
+          </button>
+        </>
+      )}
+
+      {step === "builder" && <PuzzleBuilder />}
     </section>
-    
   );
 }
-

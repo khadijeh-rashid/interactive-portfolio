@@ -5,7 +5,7 @@ import githubIcon from "./assets/icons/github.svg";
 export function Navbar() {
   return (
     <nav>
-      <div>
+      <div className="nav-links">
         <ul>
           <li><a href="#khadijeh">Khadijeh</a></li>
           <li><a href="#about">About</a></li>
@@ -15,12 +15,12 @@ export function Navbar() {
         </ul>
       </div>
 
-      <div>
+      <div className="social-links">
         <ul>
           <li>
             <a 
               href="mailto:khadijeh.rashid@gmail.com">
-              <img src={envelopeIcon} alt="Email" />
+              <img src={envelopeIcon} alt="Email" className="social-icons" />
             </a>
           </li>
 
@@ -30,7 +30,7 @@ export function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <img src={githubIcon} alt="GitHub" />
+              <img src={githubIcon} alt="GitHub" className="social-icons" />
             </a>
           </li>
 
@@ -39,7 +39,7 @@ export function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <img src={linkedinIcon} alt="LinkedIn" />
+              <img src={linkedinIcon} alt="LinkedIn" className="social-icons" />
             </a>
          </li>
         </ul>

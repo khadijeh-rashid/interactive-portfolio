@@ -1,7 +1,12 @@
 :root {
-  font-family: system-ui, sans-serif;
-  color: #222;
-  background: #fff;
+  --primary-color: #00011a;
+  --secondary-color: #6bbefd;
+  --white: #ffffff;
+
+  font-family: "poppins", sans-serif;
+  color: var(--white);
+  background: var(--primary-color);
+
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -11,6 +16,48 @@ body {
   margin: 0;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 32px;
+  border-bottom: 1px solid var(--secondary-color);
+}
+
+nav ul {
+  list-style-type: none;
+  display: flex;
+  padding: 0;
+  margin: 0;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--white);
+  font-weight: bold;
+  transition: color 0.2s ease;
+}
+
+nav a:hover {
+  color:var(--secondary-color);
+}
+
+.nav-links ul {
+  gap: 24px;
+}
+
+.social-links ul {
+  gap: 16px;
+}
+
+.social-icons {
+  width: 24px;
+  height: 24px;
+  filter: brightness(0) invert(1);
 }

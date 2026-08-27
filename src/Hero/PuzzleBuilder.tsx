@@ -1,12 +1,51 @@
+import { useState } from "react";
+
 export function PuzzleBuilder() {
+  const [shape, setShape] = useState("");
+  const [color, setColor] = useState("");
+  const [initials, setInitials] = useState("");
+
   return(
     <>
       <h3>Choose a shape:</h3>
+      <button onClick = {() => setShape("Shape 1")}>
+        Shape 1
+      </button>
+      <button onClick = {() => setShape("Shape 2")}>
+        Shape 2
+      </button>
+
+      <p>Selected shape: {shape}</p>
+
       <h3>Choose a color:</h3>
+      <button onClick = {() => setColor("Pink")}>
+        Pink
+      </button>
+      <button onClick = {() => setColor("Purple")}>
+        Purple
+      </button>
+      <button onClick = {() => setColor("Blue")}>
+        Blue
+      </button>
+      <button onClick = {() => setColor("Orange")}>
+        Orange
+      </button>
+      <button onClick = {() => setColor("Green")}>
+        Green
+      </button>
+
+      <p>Selected color: {color}</p>
 
       <form>
         <label htmlFor="initials">Enter Initials:</label>
-        <input id="initials" type="text" />
+        <input 
+          onChange = {(event) => setInitials(event.target.value)}
+          id="initials" 
+          type="text" 
+          value={initials}
+        />
+
+        <p>Initials: {initials}</p>
 
         <button type="submit">Submit</button>
       </form>

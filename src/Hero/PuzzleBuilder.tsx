@@ -6,6 +6,7 @@ export function PuzzleBuilder() {
   const [initials, setInitials] = useState("");
 
   return(
+
     <>
       <h3>Choose a shape:</h3>
       <button 
@@ -67,7 +68,11 @@ export function PuzzleBuilder() {
 
         <p>Initials: {initials}</p>
 
-        <button type="submit">Submit</button>
+        <button
+          disabled={shape === "" || color === "" || initials === ""}
+          type="submit">
+          Submit
+        </button>
       </form>
     </>
   );

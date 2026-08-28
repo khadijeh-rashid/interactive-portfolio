@@ -59,14 +59,17 @@ export function PuzzleBuilder() {
 
       <form>
         <label htmlFor="initials">Enter Initials:</label>
-        <input 
+        <input
+          maxLength={2} 
           onChange = {(event) => setInitials(event.target.value)}
           id="initials" 
           type="text" 
           value={initials}
         />
 
-        <p>Initials: {initials}</p>
+        <p>
+          Initials: {initials}
+        </p>
 
         <button
           disabled={shape === "" || color === "" || initials === ""}

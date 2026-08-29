@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PuzzleBuilder } from "./PuzzleBuilder"
+import { PuzzlePlacement } from "./PuzzlePlacement";
 
 export function Hero() {
   const [step, setStep] = useState("intro");
@@ -17,7 +18,11 @@ export function Hero() {
         </>
       )}
 
-      {step === "builder" && <PuzzleBuilder />}
+      {step === "builder" && (
+        <PuzzleBuilder setStep={setStep} />
+      )}
+
+      {step === "placement" && <PuzzlePlacement />}
     </section>
   );
 }

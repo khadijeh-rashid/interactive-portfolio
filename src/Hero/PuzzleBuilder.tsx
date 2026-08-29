@@ -1,12 +1,20 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 
-export function PuzzleBuilder() {
+type PuzzleBuilderProps = {
+  setStep: (step: string) => void;
+};
+
+export function PuzzleBuilder({ setStep }: PuzzleBuilderProps) {
   const [shape, setShape] = useState("");
   const [color, setColor] = useState("");
   const [initials, setInitials] = useState("");
 
-  return(
+  function handleSubmit(event: FormEvent) {
+    event.preventDefault();
+    setStep("placement");
+  }
 
+  return(
     <>
       <h3>Choose a shape:</h3>
       <button 
@@ -57,7 +65,7 @@ export function PuzzleBuilder() {
 
       <p>Selected color: {color}</p>
 
-      <form>
+      <form onSubmit={handleSubmit}>
         <label htmlFor="initials">Enter Initials:</label>
         <input
           maxLength={2} 

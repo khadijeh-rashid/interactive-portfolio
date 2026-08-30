@@ -1,15 +1,17 @@
-import { useState, type FormEvent } from "react";
-
 type PuzzleBuilderProps = {
+  shape: string;
+  color: string;
+  initials: string;
   setStep: (step: string) => void;
+  setShape: (shape: string) => void;
+  setColor: (color: string) => void;
+  setInitials: (initials: string) => void;
+
 };
 
-export function PuzzleBuilder({ setStep }: PuzzleBuilderProps) {
-  const [shape, setShape] = useState("");
-  const [color, setColor] = useState("");
-  const [initials, setInitials] = useState("");
-
-  function handleSubmit(event: FormEvent) {
+export function PuzzleBuilder({ shape, color, initials, setStep, setShape, setColor, setInitials }: PuzzleBuilderProps) {
+  
+  function handleSubmit(event: React.SubmitEvent) {
     event.preventDefault();
     setStep("placement");
   }

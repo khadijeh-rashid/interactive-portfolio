@@ -1,6 +1,6 @@
-import envelopeIcon from "./assets/icons/envelope.svg";
-import linkedinIcon from "./assets/icons/linkedin.svg";
-import githubIcon from "./assets/icons/github.svg";
+import envelopeIcon from "../../assets/icons/envelope.svg"
+import linkedinIcon from "../../assets/icons/linkedin.svg";
+import githubIcon from "../../assets/icons/github.svg";
 
 export function Navbar() {
   return (

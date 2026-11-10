@@ -5,9 +5,11 @@ import { PuzzlePlacement } from "./PuzzlePlacement";
 export function Hero() {
   const [step, setStep] = useState("intro");
 
-  const [shape, setShape] = useState("");
-  const [color, setColor] = useState("");
-  const [initials, setInitials] = useState("");
+  const [puzzle, setPuzzle] = useState({
+    shape: "",
+    color: "",
+    initials: ""
+  });
 
   return(
     <section>
@@ -24,17 +26,14 @@ export function Hero() {
 
       {step === "builder" && (
         <PuzzleBuilder 
-          shape={shape}
-          color={color}
-          initials={initials}
+          puzzle={puzzle}
+          setPuzzle={setPuzzle}
           setStep={setStep}
-          setShape={setShape} 
-          setColor={setColor}
-          setInitials={setInitials}
+          
         />
       )}
 
-      {step === "placement" && <PuzzlePlacement shape={shape} color={color} initials={initials} />}
+      {step === "placement" && <PuzzlePlacement puzzle={puzzle} />}
     </section>
   );
 }

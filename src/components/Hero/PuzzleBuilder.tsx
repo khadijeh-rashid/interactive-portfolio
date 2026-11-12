@@ -1,12 +1,8 @@
-type Puzzle = {
-  shape: string;
-  color: string;
-  initials: string;
-};
+import type { Puzzle, Step } from "./types";
 
 type PuzzleBuilderProps = {
   puzzle: Puzzle;
-  setStep: (step: string) => void;
+  setStep: (step: Step) => void;
   setPuzzle: (puzzle: Puzzle) => void;
 };
 
@@ -14,6 +10,9 @@ export function PuzzleBuilder({
    puzzle, 
    setStep, 
    setPuzzle }: PuzzleBuilderProps) {
+
+  const shapes = ["Shape 1", "Shape 2"];
+  const colors = ["Pink", "Purple", "Blue", "Orange", "Green"];
   
   function handleSubmit(event: React.SubmitEvent) {
     event.preventDefault();
@@ -23,68 +22,32 @@ export function PuzzleBuilder({
   return(
     <>
       <h3>Choose a shape:</h3>
-      <button 
-        className={puzzle.shape === "Shape 1" ? "selected" : ""}
-        onClick={() => 
-          setPuzzle({...puzzle, shape: "Shape 1"})
-        }
-      >
-        Shape 1
-      </button>
-
-      <button 
-        className={puzzle.shape === "Shape 2" ? "selected" : ""}
-        onClick={() => 
-          setPuzzle({...puzzle, shape: "Shape 2"})
-        }
-      >
-        Shape 2
-      </button>
-
+      {shapes.map((shape) => (
+        <button
+          key={shape}
+          className={puzzle.shape === shape ? "selected" : ""}
+          onClick={() =>
+            setPuzzle({...puzzle, shape})
+          }
+        >
+          {shape}
+        </button>
+      ))}
       <p>Selected shape: {puzzle.shape}</p>
 
-      <h3>Choose a color:</h3>
-      <button
-        className={puzzle.color === "Pink" ? "selected" : ""} 
-        onClick={() =>
-          setPuzzle({...puzzle, color: "Pink"})
-        }
-      >
-        Pink
-      </button>
-      <button
-        className={puzzle.color === "Purple" ? "selected" : ""} 
-        onClick={() => 
-          setPuzzle({...puzzle, color: "Purple"})
-        }
-      >
-        Purple
-      </button>
-      <button 
-        className={puzzle.color === "Blue" ? "selected" : ""}
-        onClick={() => 
-          setPuzzle({...puzzle, color: "Blue"})
-        }
-      >
-        Blue
-      </button>
-      <button
-        className={puzzle.color === "Orange" ? "selected" : ""} 
-        onClick={() => 
-          setPuzzle({...puzzle, color: "Orange"})
-        }
-      >
-        Orange
-      </button>
-      <button
-        className={puzzle.color === "Green" ? "selected" : ""} 
-        onClick={() => 
-          setPuzzle({...puzzle, color: "Green"})
-        }
-      >
-        Green
-      </button>
 
+      <h3>Choose a color:</h3>
+      {colors.map((color) => (
+      <button
+        key={color}
+        className={puzzle.color === color ? "selected" : ""} 
+        onClick={() =>
+          setPuzzle({...puzzle, color})
+        }
+      >
+       {color}
+      </button>
+      ))}
       <p>Selected color: {puzzle.color}</p>
 
       <form onSubmit={handleSubmit}>

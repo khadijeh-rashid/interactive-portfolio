@@ -2,10 +2,12 @@ import { useState } from "react";
 import { PuzzleBuilder } from "./PuzzleBuilder"
 import { PuzzlePlacement } from "./PuzzlePlacement";
 
-export function Hero() {
-  const [step, setStep] = useState("intro");
+import type { Step, Puzzle } from "./types";
 
-  const [puzzle, setPuzzle] = useState({
+export function Hero() {
+  const [step, setStep] = useState<Step>("intro");
+
+  const [puzzle, setPuzzle] = useState<Puzzle>({
     shape: "",
     color: "",
     initials: ""

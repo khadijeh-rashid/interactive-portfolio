@@ -1,9 +1,4 @@
-
-type Puzzle = {
-  shape: string;
-  color: string;
-  initials: string;
-};
+import type { Puzzle } from "./types";
 
 type PuzzlePlacementProps = {
   puzzle: Puzzle;

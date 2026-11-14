@@ -13,6 +13,9 @@ export function PuzzleBuilder({
 
   const shapes = ["Shape 1", "Shape 2"];
   const colors = ["Pink", "Purple", "Blue", "Orange", "Green"];
+
+  const initialsPattern = /^[a-zA-Z]{2}$/;
+  const initialsRestriction = /^[a-zA-Z]*$/;
   
   function handleSubmit(event: React.SubmitEvent) {
     event.preventDefault();
@@ -54,9 +57,13 @@ export function PuzzleBuilder({
         <label htmlFor="initials">Enter Initials:</label>
         <input
           maxLength={2} 
-          onChange = {(event) => 
-            setPuzzle({...puzzle, initials: event.target.value})
+          onChange = {(event) => {
+            const value = event.target.value.toUpperCase();
+
+            if(initialsRestriction.test(value)) {
+            setPuzzle({...puzzle, initials: value})
           }
+        }}
           id="initials" 
           type="text" 
           value={puzzle.initials}
@@ -66,8 +73,13 @@ export function PuzzleBuilder({
           Initials: {puzzle.initials}
         </p>
 
+        <p>Enter exactly two letters (A–Z).</p>
+
         <button
-          disabled={puzzle.shape === "" || puzzle.color === "" || puzzle.initials === ""}
+          disabled={puzzle.shape === "" || 
+          puzzle.color === "" || 
+          !initialsPattern.test(puzzle.initials.trim())
+        }
           type="submit">
           Submit
         </button>

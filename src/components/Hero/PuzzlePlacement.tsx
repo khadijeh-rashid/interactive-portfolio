@@ -1,11 +1,16 @@
 import type { Puzzle } from "./types";
+
 import "./PuzzlePlacement.css";
+
+import { PuzzleShape1 } from "./PuzzleShape1";
+import { PuzzleShape2 } from "./PuzzleShape2";
 
 type PuzzlePlacementProps = {
   puzzle: Puzzle;
 };
 
 export function PuzzlePlacement({ puzzle }: PuzzlePlacementProps) {
+
   return (
     <section>
       <p>Your puzzle is being placed...</p>
@@ -14,25 +19,20 @@ export function PuzzlePlacement({ puzzle }: PuzzlePlacementProps) {
       <p>Color: {puzzle.color}</p>
       <p>Initials: {puzzle.initials}</p>
 
-      <svg
-        className="puzzle-piece"
-        width="120" height="120" viewBox="0 0 120 120"
-      >
-        <rect
-          width="120"
-          height="120"
-          fill={puzzle.color}
-        />
+      <div className="puzzle-piece">
+        {puzzle.shape === "Shape 1" ? (
+          <PuzzleShape1 
+            color={puzzle.color}
+            initials={puzzle.initials} 
+          />
+        ) : (
+           <PuzzleShape2 
+            color={puzzle.color}
+            initials={puzzle.initials}
+           />
+        )}
+      </div>
 
-        <text
-            x="60" y="60"
-            textAnchor="middle"
-            dominantBaseline="middle"
-          >
-            {puzzle.initials}
-          </text>
-      </svg>
-      
     </section>
   );
 }

@@ -4,6 +4,7 @@ import "./PuzzlePlacement.css";
 
 import { PuzzleShape1 } from "./PuzzleShape1";
 import { PuzzleShape2 } from "./PuzzleShape2";
+import { PuzzleWall } from "../PuzzleWall/PuzzleWall"
 
 type PuzzlePlacementProps = {
   puzzle: Puzzle;
@@ -18,6 +19,8 @@ export function PuzzlePlacement({ puzzle }: PuzzlePlacementProps) {
       <p>Shape: {puzzle.shape}</p>
       <p>Color: {puzzle.color}</p>
       <p>Initials: {puzzle.initials}</p>
+
+      <PuzzleWall />
 
       <div className="puzzle-piece">
         {puzzle.shape === "Shape 1" ? (

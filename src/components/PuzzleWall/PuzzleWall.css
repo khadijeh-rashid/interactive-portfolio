@@ -1,0 +1,21 @@
+.puzzle-wall {
+  display: flex;
+  flex-direction: column;
+}
+
+.puzzle-row {
+  display: flex;
+  align-items: center;
+}
+
+.puzzle-row svg:not(:first-child) {
+  margin-left: -45.48px;
+}
+
+.puzzle-row:not(:first-child) {
+  margin-top: -45.48px;
+}
+
+.puzzle-row svg {
+  flex-shrink: 0;
+}

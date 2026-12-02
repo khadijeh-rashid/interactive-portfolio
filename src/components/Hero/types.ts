@@ -5,3 +5,9 @@ export type Puzzle = {
 };
 
 export type Step = "intro" | "builder" | "placement";
+
+export type PlacedPuzzle = Puzzle & {
+  id: string;
+  row: number;
+  col: number;
+};

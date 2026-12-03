@@ -18,17 +18,24 @@ const [pieces, setPieces] = useState<PlacedPuzzle[]>([
   { shape: "Shape 2", color: "pink", initials: "KL", id: '6', row: 2, col: 1 }
 ]);
 
-function addPiece() {
+function addPiece(shape: string) {
+  const position = findAvailablePosition(shape);
+
+  if(position === null) {
+    return;
+  };
+
   const newPiece: PlacedPuzzle = {
-    shape: "Shape 2",
+    shape,
     color: "blue",
     initials: "MN",
-    id: "7",
-    row: 3,
-    col: 0
+    id: crypto.randomUUID(),
+    row: position.row,
+    col: position.col
   };
 
   setPieces(prev => [...prev, newPiece]);
+
 }
 
 function getRequiredShape(row: number, col: number) {
@@ -51,11 +58,24 @@ function findAvailablePosition(shape: string) {
   return null;
 }
 
-const rowSize = 2;
-const rows: PlacedPuzzle[][] = [];
 
-for(let i = 0; i < pieces.length; i += rowSize) {
-  rows.push(pieces.slice(i, i + rowSize));
+const rowSize = 2;
+
+const maxRow = Math.max(...pieces.map(piece => piece.row));
+
+const rows: (PlacedPuzzle | null)[][] = [];
+
+for(let row = 0; row <= maxRow; row++) {
+  const currentRow: (PlacedPuzzle | null)[] = [];
+
+  for(let col = 0; col < rowSize; col++) {
+    const piece = pieces.find(
+      piece => piece.row === row && piece.col === col
+    );
+    currentRow.push(piece ?? null);
+  }
+
+  rows.push(currentRow);
 }
 
   return (
@@ -66,28 +86,42 @@ for(let i = 0; i < pieces.length; i += rowSize) {
           className="puzzle-row"
           key={rowIndex}
         >
-          {row.map((piece) => (
-            piece.shape === "Shape 1" ? (
-          <PuzzleShape1
-            key={piece.id}
-            color={piece.color}
-            initials={piece.initials}
-          />
-        ) : (
-          <PuzzleShape2
-            key={piece.id}
-            color={piece.color}
-            initials={piece.initials}
-          />
-        )
-      ))}
+          {row.map((piece, colIndex) => {
+
+            if(piece === null) {
+              return (
+                <div
+                  className="puzzle-placeholder"
+                  key={`empty-${colIndex}`}
+                />
+              );
+            }
+
+            return piece.shape === "Shape 1" ? (
+              <PuzzleShape1
+                key={piece.id}
+                color={piece.color}
+                initials={piece.initials}
+              />
+            ) : (
+              <PuzzleShape2
+                key={piece.id}
+                color={piece.color}
+                initials={piece.initials}
+              />
+            );
+        })}
     </div>
       ))}
     </div>
 
-    <button onClick={addPiece}>
-        Add Puzzle Piece
-      </button>
+    <button onClick={() => addPiece("Shape 1")}>
+        Add Shape 1
+    </button>
+
+    <button onClick={() => addPiece("Shape 2")}>
+        Add Shape 2
+    </button>
   </>
   );
    

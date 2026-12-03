@@ -12,10 +12,20 @@
   margin-left: -45.48px;
 }
 
+.puzzle-row > *:not(:first-child) {
+  margin-left: -45.48px;
+}
+
 .puzzle-row:not(:first-child) {
   margin-top: -45.48px;
 }
 
 .puzzle-row svg {
+  flex-shrink: 0;
+}
+
+.puzzle-placeholder {
+  width: 120px;
+  height: 120px;
   flex-shrink: 0;
 }

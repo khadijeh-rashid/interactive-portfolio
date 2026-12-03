@@ -2,12 +2,15 @@ import { useState } from "react";
 
 import { PuzzleShape1 } from "../Hero/PuzzleShape1";
 import { PuzzleShape2 } from "../Hero/PuzzleShape2";
-import type { PlacedPuzzle } from "../Hero/types";
+import type { PlacedPuzzle, Puzzle } from "../Hero/types";
 
 import "./PuzzleWall.css"
 
-export function PuzzleWall() {
+type PuzzleWallProps = {
+  puzzle: Puzzle;
+};
 
+export function PuzzleWall({ puzzle }: PuzzleWallProps) {
 
 const [pieces, setPieces] = useState<PlacedPuzzle[]>([
   { shape: "Shape 1", color: "pink", initials: "AB", id: '1', row: 0, col: 0 },
@@ -18,17 +21,17 @@ const [pieces, setPieces] = useState<PlacedPuzzle[]>([
   { shape: "Shape 2", color: "pink", initials: "KL", id: '6', row: 2, col: 1 }
 ]);
 
-function addPiece(shape: string) {
-  const position = findAvailablePosition(shape);
+function addPiece() {
+  const position = findAvailablePosition(puzzle.shape);
 
   if(position === null) {
-    return;
+    return
   };
 
   const newPiece: PlacedPuzzle = {
-    shape,
-    color: "blue",
-    initials: "MN",
+    shape: puzzle.shape,
+    color: puzzle.color,
+    initials: puzzle.initials,
     id: crypto.randomUUID(),
     row: position.row,
     col: position.col
@@ -115,13 +118,10 @@ for(let row = 0; row <= maxRow; row++) {
       ))}
     </div>
 
-    <button onClick={() => addPiece("Shape 1")}>
-        Add Shape 1
+    <button onClick={addPiece}>
+        Place Puzzle
     </button>
 
-    <button onClick={() => addPiece("Shape 2")}>
-        Add Shape 2
-    </button>
   </>
   );
    

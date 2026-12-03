@@ -20,7 +20,7 @@ export function PuzzlePlacement({ puzzle }: PuzzlePlacementProps) {
       <p>Color: {puzzle.color}</p>
       <p>Initials: {puzzle.initials}</p>
 
-      <PuzzleWall />
+      <PuzzleWall puzzle={puzzle}/>
 
       <div className="puzzle-piece">
         {puzzle.shape === "Shape 1" ? (

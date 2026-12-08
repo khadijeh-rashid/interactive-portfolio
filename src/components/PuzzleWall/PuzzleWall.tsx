@@ -21,10 +21,18 @@ const [pieces, setPieces] = useState<PlacedPuzzle[]>([
   { shape: "Shape 2", color: "pink", initials: "KL", id: '6', row: 2, col: 1 }
 ]);
 
-function addPiece() {
+const [pendingPiece, setPendingPiece] = useState<PlacedPuzzle | null >(null);
+
+const [hasPlacedPuzzle, setHasPlacedPuzzle] = useState(false);
+
+function preparePiece() {
+  if(pendingPiece !== null || hasPlacedPuzzle) {
+    return
+  }
+
   const position = findAvailablePosition(puzzle.shape);
 
-  if(position === null) {
+  if(position === null ) {
     return
   };
 
@@ -37,8 +45,18 @@ function addPiece() {
     col: position.col
   };
 
-  setPieces(prev => [...prev, newPiece]);
+  setPendingPiece(newPiece);
+}
 
+function completePlacement() {
+  if(pendingPiece === null)
+    return;
+
+  setPieces(prev => [...prev, pendingPiece]);
+
+  setPendingPiece(null);
+
+  setHasPlacedPuzzle(true);
 }
 
 function getRequiredShape(row: number, col: number) {
@@ -64,9 +82,14 @@ function findAvailablePosition(shape: string) {
 
 const rowSize = 2;
 
-const maxRow = Math.max(...pieces.map(piece => piece.row));
+const maxPlacedRow = Math.max(...pieces.map(piece => piece.row));
 
 const rows: (PlacedPuzzle | null)[][] = [];
+
+const maxRow = pendingPiece ? 
+  Math.max(maxPlacedRow, pendingPiece.row) 
+  : maxPlacedRow;
+
 
 for(let row = 0; row <= maxRow; row++) {
   const currentRow: (PlacedPuzzle | null)[] = [];
@@ -92,12 +115,41 @@ for(let row = 0; row <= maxRow; row++) {
           {row.map((piece, colIndex) => {
 
             if(piece === null) {
+              const isPendingPosition = 
+                pendingPiece !== null && 
+                pendingPiece.row === rowIndex &&
+                pendingPiece.col === colIndex;
+
+            if(isPendingPosition) {
               return (
-                <div
-                  className="puzzle-placeholder"
-                  key={`empty-${colIndex}`}
-                />
+                <div 
+                  className="puzzle-piece"
+                  key={pendingPiece.id}
+                  onAnimationEnd={completePlacement}
+                >
+                  {
+                pendingPiece.shape === "Shape 1" ? (
+                  <PuzzleShape1 
+                    color={pendingPiece.color}
+                    initials={pendingPiece.initials}
+                  />
+                ) : (
+                  <PuzzleShape2 
+                    color={pendingPiece.color}
+                    initials={pendingPiece.initials}
+                  />
+                  )
+                }
+                </div>
               );
+            }
+
+            return (
+              <div
+                className="puzzle-placeholder"
+                key={`empty-${colIndex}`}
+              /> 
+            );
             }
 
             return piece.shape === "Shape 1" ? (
@@ -118,10 +170,12 @@ for(let row = 0; row <= maxRow; row++) {
       ))}
     </div>
 
-    <button onClick={addPiece}>
+    <button 
+      onClick={preparePiece}
+      disabled={pendingPiece !== null || hasPlacedPuzzle}
+    >
         Place Puzzle
     </button>
-
   </>
   );
    

@@ -5,19 +5,24 @@ import { PuzzleWall } from "../PuzzleWall/PuzzleWall"
 
 type PuzzlePlacementProps = {
   puzzle: Puzzle;
+  submissionId: string;
 };
 
-export function PuzzlePlacement({ puzzle }: PuzzlePlacementProps) {
+export function PuzzlePlacement({ 
+  puzzle,
+  submissionId
+}: PuzzlePlacementProps) {
 
   return (
     <section>
-      <p>Your puzzle is being placed...</p>
-
       <p>Shape: {puzzle.shape}</p>
       <p>Color: {puzzle.color}</p>
       <p>Initials: {puzzle.initials}</p>
 
-      <PuzzleWall puzzle={puzzle}/>
+      <PuzzleWall 
+        puzzle={puzzle}
+        submissionId={submissionId}
+      />
 
     </section>
   );

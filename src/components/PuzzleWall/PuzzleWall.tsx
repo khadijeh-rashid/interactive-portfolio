@@ -8,9 +8,63 @@ import "./PuzzleWall.css"
 
 type PuzzleWallProps = {
   puzzle: Puzzle;
+  submissionId: string;
 };
 
-export function PuzzleWall({ puzzle }: PuzzleWallProps) {
+function getRequiredShape(row: number, col: number) {
+  const sum = row + col;
+  return sum % 2 === 0 ? "Shape 1" : "Shape 2";
+}
+
+function isOccupied(row: number, col: number, pieces: PlacedPuzzle[]) {
+  return pieces.some(piece => piece.row === row && piece.col === col);
+}
+
+function findAvailablePosition(
+  shape: string, 
+  pieces: PlacedPuzzle[], 
+  rowSize: number
+) {
+  for(let row = 0; row <= pieces.length; row++) {
+    for(let col = 0; col < rowSize; col++) {
+      if(!isOccupied(row, col, pieces) && shape === getRequiredShape(row, col)) {
+        return { row, col };
+      } 
+    }
+  }
+  return null;
+}
+
+function createPiece(
+  puzzle: Puzzle,
+  pieces: PlacedPuzzle[],
+  rowSize: number,
+  id: string
+) {
+  const position = findAvailablePosition(puzzle.shape, pieces, rowSize);
+
+  if(position === null) {
+    return null;
+  }
+
+  const newPiece: PlacedPuzzle = {
+    shape: puzzle.shape,
+    color: puzzle.color,
+    initials: puzzle.initials,
+    id,
+    row: position.row,
+    col: position.col
+  };
+
+  return newPiece;
+}
+
+export function PuzzleWall({ 
+  puzzle, 
+  submissionId
+}: PuzzleWallProps) {
+
+const rowSize = 2;
 
 const [pieces, setPieces] = useState<PlacedPuzzle[]>([
   { shape: "Shape 1", color: "pink", initials: "AB", id: '1', row: 0, col: 0 },
@@ -21,32 +75,14 @@ const [pieces, setPieces] = useState<PlacedPuzzle[]>([
   { shape: "Shape 2", color: "pink", initials: "KL", id: '6', row: 2, col: 1 }
 ]);
 
-const [pendingPiece, setPendingPiece] = useState<PlacedPuzzle | null >(null);
+const [pendingPiece, setPendingPiece] = useState<PlacedPuzzle | null >(() => createPiece(
+    puzzle,
+    pieces,
+    rowSize,
+    submissionId));
 
 const [hasPlacedPuzzle, setHasPlacedPuzzle] = useState(false);
 
-function preparePiece() {
-  if(pendingPiece !== null || hasPlacedPuzzle) {
-    return
-  }
-
-  const position = findAvailablePosition(puzzle.shape);
-
-  if(position === null ) {
-    return
-  };
-
-  const newPiece: PlacedPuzzle = {
-    shape: puzzle.shape,
-    color: puzzle.color,
-    initials: puzzle.initials,
-    id: crypto.randomUUID(),
-    row: position.row,
-    col: position.col
-  };
-
-  setPendingPiece(newPiece);
-}
 
 function completePlacement() {
   if(pendingPiece === null)
@@ -59,28 +95,6 @@ function completePlacement() {
   setHasPlacedPuzzle(true);
 }
 
-function getRequiredShape(row: number, col: number) {
-  const sum = row + col;
-  return sum % 2 === 0 ? "Shape 1" : "Shape 2";
-}
-
-function isOccupied(row: number, col: number) {
-  return pieces.some(piece => piece.row === row && piece.col === col);
-}
-
-function findAvailablePosition(shape: string) {
-  for(let row = 0; row <= pieces.length; row++) {
-    for(let col = 0; col < rowSize; col++) {
-      if(!isOccupied(row, col) && shape === getRequiredShape(row, col)) {
-        return { row, col };
-      } 
-    }
-  }
-  return null;
-}
-
-
-const rowSize = 2;
 
 const maxPlacedRow = Math.max(...pieces.map(piece => piece.row));
 
@@ -106,6 +120,10 @@ for(let row = 0; row <= maxRow; row++) {
 
   return (
     <>
+     {!hasPlacedPuzzle && (
+      <p>Your puzzle is being placed...</p>
+     )}
+
     <div className="puzzle-wall">
       {rows.map((row, rowIndex) => (
         <div 
@@ -170,12 +188,12 @@ for(let row = 0; row <= maxRow; row++) {
       ))}
     </div>
 
-    <button 
-      onClick={preparePiece}
-      disabled={pendingPiece !== null || hasPlacedPuzzle}
-    >
-        Place Puzzle
-    </button>
+    {hasPlacedPuzzle && (
+      <>
+        <p>Your puzzle has been placed!</p>
+        <p>You are puzzle piece: {pieces.length}</p>
+      </>
+    )}
   </>
   );
    

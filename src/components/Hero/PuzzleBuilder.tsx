@@ -4,12 +4,15 @@ type PuzzleBuilderProps = {
   puzzle: Puzzle;
   setStep: (step: Step) => void;
   setPuzzle: (puzzle: Puzzle) => void;
+  setSubmissionId: (id: string) => void;
 };
 
 export function PuzzleBuilder({
-   puzzle, 
-   setStep, 
-   setPuzzle }: PuzzleBuilderProps) {
+    puzzle, 
+    setStep, 
+    setPuzzle,
+    setSubmissionId, 
+}: PuzzleBuilderProps) {
 
   const shapes = ["Shape 1", "Shape 2"];
   const colors = ["Pink", "Purple", "Blue", "Orange", "Green"];
@@ -19,6 +22,8 @@ export function PuzzleBuilder({
   
   function handleSubmit(event: React.SubmitEvent) {
     event.preventDefault();
+    const id = crypto.randomUUID();
+    setSubmissionId(id);
     setStep("placement");
   }
 

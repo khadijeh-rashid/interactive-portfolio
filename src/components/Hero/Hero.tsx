@@ -13,6 +13,8 @@ export function Hero() {
     initials: ""
   });
 
+  const [submissionId, setSubmissionId] = useState<string | null>(null);
+
   return(
     <section>
       {step === "intro" && (
@@ -31,11 +33,17 @@ export function Hero() {
           puzzle={puzzle}
           setPuzzle={setPuzzle}
           setStep={setStep}
-          
+          setSubmissionId={setSubmissionId}
         />
       )}
 
-      {step === "placement" && <PuzzlePlacement puzzle={puzzle} />}
+      {step === "placement" && submissionId !== null && (
+        <PuzzlePlacement 
+          puzzle={puzzle} 
+          submissionId={submissionId}
+        />
+      )}
+        
     </section>
   );
 }

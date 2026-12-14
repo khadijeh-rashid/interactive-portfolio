@@ -32,3 +32,12 @@ dist-ssr
 # Private keys and certificates
 *.pem
 *.key
+
+# Additional certificate formats
+*.p12
+*.pfx
+
+# Database backups
+*.dump
+*.backup
+*.sql.gz

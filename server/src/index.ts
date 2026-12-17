@@ -27,6 +27,21 @@ app.get("/api/health/db", async (req, res) => {
     }   
 });
 
+app.get("/api/puzzles", async (req, res) => {
+    try {
+        const result = await pool.query("SELECT * FROM puzzle_pieces ORDER BY piece_number ASC");
+
+        res.json(result.rows);
+    } catch (error) {
+        console.error("Puzzle retrieval failed");
+
+        res.status(503).json({
+            status: "error",
+            database: "unavailable"
+        });
+    }
+});
+
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
 });

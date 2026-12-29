@@ -11,3 +11,8 @@ export type PlacedPuzzle = Puzzle & {
   row: number;
   col: number;
 };
+
+export type SavedPuzzle = PlacedPuzzle & {
+  piece_number: number;
+  created_at: string;
+};

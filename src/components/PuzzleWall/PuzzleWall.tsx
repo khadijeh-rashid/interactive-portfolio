@@ -1,83 +1,32 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
-import { PuzzleShape1 } from '../Hero/PuzzleShape1';
-import { PuzzleShape2 } from '../Hero/PuzzleShape2';
-import { fetchPuzzles } from '../../api/puzzles';
-import type { PlacedPuzzle, Puzzle } from '../Hero/types';
+import { PuzzleShape1 } from "../Hero/PuzzleShape1";
+import { PuzzleShape2 } from "../Hero/PuzzleShape2";
+import { fetchPuzzles, submitPuzzle } from "../../api/puzzles";
+import type { Puzzle, SavedPuzzle } from "../Hero/types";
 
-import './PuzzleWall.css';
+import "./PuzzleWall.css";
 
 type PuzzleWallProps = {
   puzzle: Puzzle;
   submissionId: string;
 };
 
-type PuzzleWallContentProps = PuzzleWallProps & {
-  initialPieces: PlacedPuzzle[];
+type PuzzleWallContentProps = {
+  initialPieces: SavedPuzzle[];
+  savedPuzzle: SavedPuzzle;
 };
 
-function getRequiredShape(row: number, col: number) {
-  const sum = row + col;
-  return sum % 2 === 0 ? 'Shape 1' : 'Shape 2';
-}
-
-function isOccupied(row: number, col: number, pieces: PlacedPuzzle[]) {
-  return pieces.some((piece) => piece.row === row && piece.col === col);
-}
-
-function findAvailablePosition(
-  shape: string,
-  pieces: PlacedPuzzle[],
-  rowSize: number,
-) {
-  for (let row = 0; row <= pieces.length; row++) {
-    for (let col = 0; col < rowSize; col++) {
-      if (
-        !isOccupied(row, col, pieces) &&
-        shape === getRequiredShape(row, col)
-      ) {
-        return { row, col };
-      }
-    }
-  }
-  return null;
-}
-
-function createPiece(
-  puzzle: Puzzle,
-  pieces: PlacedPuzzle[],
-  rowSize: number,
-  id: string,
-) {
-  const position = findAvailablePosition(puzzle.shape, pieces, rowSize);
-
-  if (position === null) {
-    return null;
-  }
-
-  const newPiece: PlacedPuzzle = {
-    shape: puzzle.shape,
-    color: puzzle.color,
-    initials: puzzle.initials,
-    id,
-    row: position.row,
-    col: position.col,
-  };
-
-  return newPiece;
-}
-
 function PuzzleWallContent({
-  puzzle,
-  submissionId,
   initialPieces,
+  savedPuzzle,
 }: PuzzleWallContentProps) {
   const rowSize = 2;
 
-  const [pieces, setPieces] = useState<PlacedPuzzle[]>(initialPieces);
+  const [pieces, setPieces] = useState<SavedPuzzle[]>(initialPieces);
 
-  const [pendingPiece, setPendingPiece] = useState<PlacedPuzzle | null>(() =>
-    createPiece(puzzle, pieces, rowSize, submissionId),
+  const [pendingPiece, setPendingPiece] = useState<SavedPuzzle | null>(
+    savedPuzzle,
   );
 
   const [hasPlacedPuzzle, setHasPlacedPuzzle] = useState(false);
@@ -92,16 +41,16 @@ function PuzzleWallContent({
     setHasPlacedPuzzle(true);
   }
 
-  const maxPlacedRow = Math.max(...pieces.map((piece) => piece.row));
+  const maxPlacedRow = Math.max(-1, ...pieces.map((piece) => piece.row));
 
-  const rows: (PlacedPuzzle | null)[][] = [];
+  const rows: (SavedPuzzle | null)[][] = [];
 
   const maxRow = pendingPiece
     ? Math.max(maxPlacedRow, pendingPiece.row)
     : maxPlacedRow;
 
   for (let row = 0; row <= maxRow; row++) {
-    const currentRow: (PlacedPuzzle | null)[] = [];
+    const currentRow: (SavedPuzzle | null)[] = [];
 
     for (let col = 0; col < rowSize; col++) {
       const piece = pieces.find(
@@ -134,7 +83,7 @@ function PuzzleWallContent({
                       key={pendingPiece.id}
                       onAnimationEnd={completePlacement}
                     >
-                      {pendingPiece.shape === 'Shape 1' ? (
+                      {pendingPiece.shape === "Shape 1" ? (
                         <PuzzleShape1
                           color={pendingPiece.color}
                           initials={pendingPiece.initials}
@@ -157,7 +106,7 @@ function PuzzleWallContent({
                 );
               }
 
-              return piece.shape === 'Shape 1' ? (
+              return piece.shape === "Shape 1" ? (
                 <PuzzleShape1
                   key={piece.id}
                   color={piece.color}
@@ -178,7 +127,7 @@ function PuzzleWallContent({
       {hasPlacedPuzzle && (
         <>
           <p>Your puzzle has been placed!</p>
-          <p>You are puzzle piece: {pieces.length}</p>
+          <p>You are puzzle piece: {savedPuzzle.piece_number}</p>
         </>
       )}
     </>
@@ -186,23 +135,33 @@ function PuzzleWallContent({
 }
 
 export function PuzzleWall({ puzzle, submissionId }: PuzzleWallProps) {
-  const [pieces, setPieces] = useState<PlacedPuzzle[]>([]);
+  const [pieces, setPieces] = useState<SavedPuzzle[]>([]);
+  const [savedPuzzle, setSavedPuzzle] = useState<SavedPuzzle | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [retryCount, setRetryCount] = useState(0);
 
   useEffect(() => {
     let ignore = false;
 
     async function loadPuzzles() {
+      setIsLoading(true);
+      setError(null);
+
       try {
+        const saved = await submitPuzzle(puzzle, submissionId);
+
         const data = await fetchPuzzles();
 
         if (!ignore) {
-          setPieces(data);
+          setPieces(data.filter((piece) => piece.id !== saved.id));
+          setSavedPuzzle(saved);
         }
       } catch {
         if (!ignore) {
-          setError('Failed to load puzzle pieces');
+          setError(
+            "Unable to complete puzzle placement. Your puzzle may already be saved.",
+          );
         }
       } finally {
         if (!ignore) {
@@ -216,20 +175,26 @@ export function PuzzleWall({ puzzle, submissionId }: PuzzleWallProps) {
     return () => {
       ignore = true;
     };
-  }, []);
+  }, [puzzle, submissionId, retryCount]);
 
   if (isLoading) {
     return <p>Loading puzzle pieces...</p>;
   }
 
   if (error) {
-    return <p>{error}</p>;
+    return (
+      <>
+        <p>{error}</p>
+        <button onClick={() => setRetryCount((prev) => prev + 1)}>
+          Try again
+        </button>
+      </>
+    );
   }
-  return (
-    <PuzzleWallContent
-      puzzle={puzzle}
-      submissionId={submissionId}
-      initialPieces={pieces}
-    />
-  );
+
+  if (savedPuzzle === null) {
+    return <p>Unable to retrieve your puzzle.</p>;
+  }
+
+  return <PuzzleWallContent initialPieces={pieces} savedPuzzle={savedPuzzle} />;
 }

@@ -6,6 +6,6 @@ export const pool = new Pool({
   idleTimeoutMillis: 30000
 });
 
-pool.on("error", (error) => {
+pool.on("error", () => {
   console.error("Unexpected database connection error");
 });
